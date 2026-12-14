@@ -1,0 +1,7 @@
+# Composer erzeugt diese Dateien lokal.
+**/vendor/autoload.php
+**/vendor/composer/ClassLoader.php
+**/vendor/composer/LICENSE
+**/vendor/composer/autoload_*.php
+**/vendor/composer/include_paths.php
+**/vendor/composer/platform_check.php

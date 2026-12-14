@@ -1,0 +1,35 @@
+#!/bin/sh
+set -eu
+
+project_dir=$(CDPATH= cd -- "$(dirname -- "$0")/.." && pwd)
+cd "$project_dir"
+
+hooks_path=$(git config --get core.hooksPath || :)
+case "$hooks_path" in
+    .githooks) ;;
+    '')
+        hooks_dir=$(git rev-parse --git-path hooks)
+        for hook in "$hooks_dir"/*; do
+            case "$hook" in
+                *.sample) continue ;;
+            esac
+            if [ -f "$hook" ] && [ -x "$hook" ]; then
+                printf 'Ein Git-Hook ist bereits aktiv: %s\n' "$hook" >&2
+                exit 1
+            fi
+        done
+        ;;
+    *)
+        printf 'Ein Git-Hook-Verzeichnis ist bereits eingerichtet: %s\n' "$hooks_path" >&2
+        exit 1
+        ;;
+esac
+
+if ! command -v composer >/dev/null 2>&1; then
+    printf 'Composer muss im PATH verfügbar sein.\n' >&2
+    exit 1
+fi
+
+php bin/training-autoload.php --all
+git config --local core.hooksPath .githooks
+printf 'Git-Hooks für dieses Trainings-Repo sind aktiv.\n'

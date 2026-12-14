@@ -1,0 +1,6 @@
+#!/bin/sh
+set -eu
+
+if [ "${1:-}" = rebase ]; then
+    exec php bin/training-autoload.php --changed </dev/null
+fi
