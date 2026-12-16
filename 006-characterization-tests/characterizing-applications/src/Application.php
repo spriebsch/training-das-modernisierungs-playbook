@@ -61,7 +61,7 @@ final readonly class Application
             $email = $user['email'] ?? '';
 
             $html .= sprintf(
-                "<tr><td>%d</td><td>%s</td><td>%s</td></tr>",
+                "<tr>%d</td><td>%s</td><td>%s</td></tr>",
                 (int) $id,
                 htmlspecialchars((string) $name),
                 htmlspecialchars((string) $email)
