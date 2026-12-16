@@ -1,0 +1,17 @@
+[
+    {
+        "title": "Romeo & Julia",
+        "capacity": 100,
+        "sold": 88
+    },
+    {
+        "title": "Faust",
+        "capacity": 100,
+        "sold": 99
+    },
+    {
+        "title": "Hamlet",
+        "capacity": 100,
+        "sold": 100
+    }
+]

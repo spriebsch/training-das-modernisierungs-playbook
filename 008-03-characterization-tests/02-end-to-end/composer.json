@@ -1,0 +1,6 @@
+{
+    "name": "spriebsch/characterization-tests",
+    "type": "project",
+    "require": {"php": ">=8.4", "ext-pdo_sqlite": "*"},
+    "require-dev": {"phpunit/phpunit": "^13.0"}
+}
