@@ -3,12 +3,15 @@
     "description": "PHPStan Schritt für Schritt an einem Bestellüberblick einführen",
     "type": "project",
     "require": {"php": ">=8.2"},
-    "require-dev": {"phpstan/phpstan": "^2.1"},
+    "require-dev": {
+        "phpstan/phpstan": "^2.1",
+        "phpunit/phpunit": "^11.5"
+    },
     "autoload": {"classmap": ["src"]},
     "autoload-dev": {"classmap": ["tests"]},
     "scripts": {
         "analyse": "phpstan analyse --no-progress",
-        "test": "@php tests/run.php",
+        "test": "phpunit",
         "demo": "@php demo.php"
     }
 }

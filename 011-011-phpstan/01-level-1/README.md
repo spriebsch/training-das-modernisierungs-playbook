@@ -12,7 +12,7 @@ Im Verzeichnis dieser Station:
 
 ```sh
 php demo.php
-php tests/run.php
+vendor/bin/phpunit
 composer analyse
 ```
 

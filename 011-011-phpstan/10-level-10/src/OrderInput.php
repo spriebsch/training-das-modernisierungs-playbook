@@ -17,12 +17,24 @@ final class OrderInput
 
     public function subtotal(string $json): int
     {
-        return $this->decode($json)->subtotal;
+        $data = $this->decode($json);
+
+        if (!isset($data->subtotal) || !is_int($data->subtotal)) {
+            throw new InvalidArgumentException('Die Zwischensumme in Cent muss eine ganze Zahl sein.');
+        }
+
+        return $data->subtotal;
     }
 
     public function express(string $json): bool
     {
-        return $this->decode($json)->express;
+        $data = $this->decode($json);
+
+        if (!isset($data->express) || !is_bool($data->express)) {
+            throw new InvalidArgumentException('Die Angabe zum Expressversand muss ein boolescher Wert sein.');
+        }
+
+        return $data->express;
     }
 
     private function decode(string $json): stdClass

@@ -30,7 +30,9 @@ same('Ada: 4800 Cent (Versand: 0 Cent) Hinweis', $checkout->summary(5000, false,
 same('Ada: 290 Cent (Versand: 490 Cent) Hinweis', $checkout->summary(0, false, 'SAVE', $customer, 'Hinweis'));
 same('Ada', (new OrderInput())->customerName('{"customer":"Ada"}'));
 same(1000, (new OrderInput())->subtotal('{"subtotal":1000}'));
+same(0, (new OrderInput())->subtotal('{"subtotal":0}'));
 same(false, (new OrderInput())->express('{"express":false}'));
+same(true, (new OrderInput())->express('{"express":true}'));
 
 same('Ada: 1540 Cent (Versand: 740 Cent) Hinweis', $checkout->summary(1000, true, 'SAVE', $customer, 'Hinweis'));
 
@@ -48,6 +50,16 @@ rejects(static fn (): string => (new OrderInput())->customerName('{}'));
 rejects(static fn (): string => (new OrderInput())->customerName('{"customer":null}'));
 rejects(static fn (): string => (new OrderInput())->customerName('{"customer":42}'));
 rejects(static fn (): string => (new OrderInput())->customerName('{"customer":[]}'));
+
+rejects(static fn (): int => (new OrderInput())->subtotal('{}'));
+rejects(static fn (): int => (new OrderInput())->subtotal('{"subtotal":null}'));
+rejects(static fn (): int => (new OrderInput())->subtotal('{"subtotal":"1000"}'));
+rejects(static fn (): int => (new OrderInput())->subtotal('{"subtotal":1.5}'));
+
+rejects(static fn (): bool => (new OrderInput())->express('{}'));
+rejects(static fn (): bool => (new OrderInput())->express('{"express":null}'));
+rejects(static fn (): bool => (new OrderInput())->express('{"express":0}'));
+rejects(static fn (): bool => (new OrderInput())->express('{"express":"false"}'));
 
 try {
     (new OrderInput())->customerName('{');

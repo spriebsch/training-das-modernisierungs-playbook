@@ -8,7 +8,7 @@ final class Checkout
         $fee = $shipping->calculate($subtotal);
 
         if ($express) {
-            $fee += $shipping->expressSurchage();
+            $fee += $shipping->expressSurcharge();
         }
 
         if (is_string($fee)) {
