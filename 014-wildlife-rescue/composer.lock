@@ -1,0 +1,57 @@
+{
+    "_readme": [
+        "This file locks the dependencies of your project to a known state",
+        "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
+        "This file is @generated automatically"
+    ],
+    "content-hash": "ee06a5a234823b71a3a785bdbb232004",
+    "packages": [
+        {
+            "name": "spriebsch/http-abstraction",
+            "version": "1.3.1",
+            "source": {
+                "type": "git",
+                "url": "https://github.com/spriebsch/http-abstraction.git",
+                "reference": "8665d22e66d5f75f8698aea5c69788817c536548"
+            },
+            "dist": {
+                "type": "zip",
+                "url": "https://api.github.com/repos/spriebsch/http-abstraction/zipball/8665d22e66d5f75f8698aea5c69788817c536548",
+                "reference": "8665d22e66d5f75f8698aea5c69788817c536548",
+                "shasum": ""
+            },
+            "require": {
+                "php": ">=8.4"
+            },
+            "type": "project",
+            "autoload": {
+                "classmap": [
+                    "src"
+                ]
+            },
+            "notification-url": "https://packagist.org/downloads/",
+            "license": [
+                "BSD-3-Clause"
+            ],
+            "description": "A simple HTTP abstraction that makes your application easily testable.",
+            "support": {
+                "issues": "https://github.com/spriebsch/http-abstraction/issues",
+                "source": "https://github.com/spriebsch/http-abstraction/tree/1.3.1"
+            },
+            "time": "2026-12-07T00:28:25+00:00",
+            "published-time": "2026-12-07T00:28:51+00:00"
+        }
+    ],
+    "packages-dev": [],
+    "aliases": [],
+    "minimum-stability": "stable",
+    "stability-flags": {},
+    "prefer-stable": false,
+    "prefer-lowest": false,
+    "platform": {
+        "php": ">=8.4",
+        "ext-pdo_sqlite": "*"
+    },
+    "platform-dev": {},
+    "plugin-api-version": "2.11.0"
+}

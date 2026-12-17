@@ -1,0 +1,27 @@
+{
+    "name": "spriebsch/wildlife-rescue",
+    "description": "Modernisierungsübung für eine Wildtierauffangstation",
+    "type": "project",
+    "license": "proprietary",
+    "require": {
+        "php": ">=8.4",
+        "ext-pdo_sqlite": "*",
+        "spriebsch/http-abstraction": "^1.3"
+    },
+    "autoload": {
+        "classmap": [
+            "src"
+        ]
+    },
+    "scripts": {
+        "reset": "@php data/reset.php",
+        "test": "phpunit",
+        "serve": "@php -S 127.0.0.1:8000 -t public public/index.php",
+        "pre-install-cmd": [
+            "@php bin/guard-training-dependencies.php"
+        ],
+        "pre-update-cmd": [
+            "@php bin/guard-training-dependencies.php"
+        ]
+    }
+}
