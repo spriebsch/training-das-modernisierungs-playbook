@@ -8,11 +8,7 @@ final class Checkout
         $fee = $shipping->calculate($subtotal);
 
         if ($express) {
-            $fee += $shipping->expressSurchage();
-        }
-
-        if (is_string($fee)) {
-            $fee = (int) $fee;
+            $fee += $shipping->expressSurcharge();
         }
 
         $discount = $this->discount($coupon);
@@ -27,13 +23,13 @@ final class Checkout
         );
     }
 
-    private function discount($coupon)
+    private function discount($coupon): int
     {
         if ($coupon === 'SAVE') {
             return 200;
         }
 
-        return false;
+        return 0;
     }
 
     private function subtractDiscount($amount, $discount)

@@ -4,13 +4,9 @@ final class ShippingCosts
 {
     public function calculate($subtotal)
     {
-        if ($subtotal === 0) {
-            return '490';
-        }
-
         if ($subtotal >= 5000) {
             $fee = 0;
-        } elseif ($subtotal > 0) {
+        } elseif ($subtotal >= 0) {
             $fee = 490;
         }
 
@@ -19,11 +15,6 @@ final class ShippingCosts
 
     public function expressSurcharge()
     {
-        return $this->fromEuros('2.50');
-    }
-
-    private function fromEuros($amount)
-    {
-        return (int) round($amount * 100);
+        return 250;
     }
 }

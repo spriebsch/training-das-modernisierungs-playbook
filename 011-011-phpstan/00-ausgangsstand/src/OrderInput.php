@@ -19,6 +19,6 @@ final class OrderInput
 
     private function decode($json)
     {
-        return json_decode($json, false, 512, JSON_THROW_ON_ERROR);
+        return json_decode($json, flags: JSON_THROW_ON_ERROR);
     }
 }
