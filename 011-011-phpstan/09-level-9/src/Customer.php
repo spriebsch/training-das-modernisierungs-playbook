@@ -1,0 +1,18 @@
+<?php
+
+declare(strict_types=1);
+
+final class Customer
+{
+    private string $name;
+
+    public function __construct(string $name)
+    {
+        $this->name = $name;
+    }
+
+    public function name(): string
+    {
+        return $this->name;
+    }
+}
